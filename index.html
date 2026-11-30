@@ -8,18 +8,29 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-512.png">
 <style>
-  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-         background: #000; color: #9fe; font-family: -apple-system, "Hiragino Sans", sans-serif; }
-  a { color: #3ee; font-size: 18px; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+         justify-content: center; gap: 20px; background: #000; color: #cfe;
+         font-family: -apple-system, "Hiragino Sans", sans-serif; text-align: center; padding: 24px; box-sizing: border-box; }
+  img { width: 120px; height: 120px; border-radius: 26px; }
+  a.btn { background: #19c9c9; color: #000; font-weight: 700; font-size: 18px; padding: 14px 28px;
+          border-radius: 12px; text-decoration: none; }
+  p { font-size: 15px; line-height: 1.7; margin: 0; }
 </style>
 </head>
 <body>
+<img src="apple-touch-icon.png" alt="">
 <!-- ↓ ここの URL を、Apps Script のウェブアプリの URL（…/exec）に書き換える -->
-<a id="go" href="https://script.google.com/macros/s/AKfycbwnPFJYh9kyIKNbURflTzhW8e60oXGY5Q3VEshasOp3p3j-FzG8nH80XRJSD7pld0KPVg/exec">ルート確認を開く</a>
+<a class="btn" id="go" href="https://script.google.com/macros/s/AKfycbwnPFJYh9kyIKNbURflTzhW8e60oXGY5Q3VEshasOp3p3j-FzG8nH80XRJSD7pld0KPVg/exec">ルート確認を開く</a>
+<p>この画面で 共有ボタン →「ホーム画面に追加」<br>次からはアイコンをタップすると自動で開きます</p>
 <script>
-  // ホーム画面から開いたときは、すぐルート確認へ移動する
   var url = document.getElementById('go').href;
-  if (url.indexOf('/exec') !== -1) location.replace(url);
+  if (location.search.indexOf('go') !== -1) {
+    // ホーム画面のアイコンから開いたとき → すぐルート確認へ
+    if (url.indexOf('/exec') !== -1) location.replace(url);
+  } else {
+    // 初めてSafariで開いたとき → ここで止まる。ホーム画面に追加するURLに「?go」を付けておく
+    history.replaceState(null, '', location.pathname + '?go');
+  }
 </script>
 </body>
 </html>
