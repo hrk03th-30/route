@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ルート確認</title>
+<meta name="apple-mobile-web-app-title" content="ルート確認">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-512.png">
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #000; color: #9fe; font-family: -apple-system, "Hiragino Sans", sans-serif; }
+  a { color: #3ee; font-size: 18px; }
+</style>
+</head>
+<body>
+<!-- ↓ ここの URL を、Apps Script のウェブアプリの URL（…/exec）に書き換える -->
+<a id="go" href="https://script.google.com/macros/s/AKfycbwnPFJYh9kyIKNbURflTzhW8e60oXGY5Q3VEshasOp3p3j-FzG8nH80XRJSD7pld0KPVg/exec">ルート確認を開く</a>
+<script>
+  // ホーム画面から開いたときは、すぐルート確認へ移動する
+  var url = document.getElementById('go').href;
+  if (url.indexOf('/exec') !== -1) location.replace(url);
+</script>
+</body>
+</html>
